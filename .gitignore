@@ -35,21 +35,16 @@ runs_all/
 events.out.tfevents.*
 
 # =============================================================================
-# Local Training, Testing & Experiment Scripts (Not Uploaded to GitHub)
+# Local-Only Encoder, Comparison & Visualization Scripts (Not Uploaded)
 # =============================================================================
 /train_encoder.py
 /test_encoder.py
-/train_grf_net.py
-/test_grf_net.py
 
 local_experiments/
 models/comparisons/
 
-utils/checkpoint.py
 utils/comparison_metrics.py
 utils/comparison_protocols.py
-utils/evaluation.py
-utils/feature_extraction.py
 utils/file_processing/
 utils/full_comparison_common.py
 utils/full_dmrnet_experiment.py
@@ -57,10 +52,6 @@ utils/full_hcmig_experiment.py
 utils/full_mmanet_experiment.py
 utils/full_simmlm_experiment.py
 utils/full_ssfd_experiment.py
-utils/grf_net_feature_extraction.py
-utils/grf_net_training.py
 utils/head.py
-utils/runtime.py
-utils/stable_differentiable_cca.py
 
 visualizations/
