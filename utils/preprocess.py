@@ -1,3 +1,12 @@
+"""Modality-specific image preprocessing and augmentation for GRF-Net.
+
+Follows Section 4.1.2 of the paper:
+- All images are resized to 224x224 and converted to three-channel grayscale.
+- Palmprint training augmentation applies mild affine transforms and intensity jitter.
+- Palm-vein preprocessing applies CLAHE; training adds intensity jitter and affine transforms.
+- Validation and test transforms disable all stochastic augmentations.
+"""
+
 import random
 
 import numpy as np

@@ -1,3 +1,10 @@
+"""Closed-set identity-disjoint protocol builder and PyTorch datasets.
+
+Constructs deterministic gallery/probe splits (seed 2026) for Tongji Session 1,
+CUMT-HMD, and PolyU (Paper Table 1), together with paired and single-modality
+dataset loaders used for encoder and GRF-Net preprocessing.
+"""
+
 import argparse
 import hashlib
 import json
@@ -17,11 +24,12 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".bmp")
 NA_TOKEN = "NA"
 IDENTITY_TRAIN_FRACTION = 0.8
-SSFD_PROTOCOL_FILES = {
+PROTOCOL_FILES = {
     "ssfd_train_full": "ssfd_train_full.txt",
     "ssfd_gallery_full": "ssfd_gallery_full.txt",
     "ssfd_test_protocol": "ssfd_test_protocol.txt",
 }
+SSFD_PROTOCOL_FILES = PROTOCOL_FILES
 DATASET_CONFIGS = {
     "tongji": {
         "root_dir": "data/tongji",
@@ -783,6 +791,9 @@ def build_all_protocols(output_root: str = "data_txt", seed: int = 2026):
         )
         for dataset, config in DATASET_CONFIGS.items()
     }
+
+
+build_dataset_protocols = build_ssfd_protocols
 
 
 def _read_protocol(list_file: str, split_filter: Optional[str] = None):

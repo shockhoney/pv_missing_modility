@@ -1,4 +1,4 @@
-"""Analytic regularized CCA used only to initialize trainable projectors."""
+"""Regularized CCA projector for initializing GCFR shared alignment (Eq. 1)."""
 
 from __future__ import annotations
 
